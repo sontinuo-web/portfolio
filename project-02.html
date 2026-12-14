@@ -172,7 +172,7 @@ photoFiles.forEach((file, index) => {
   slide.className = "gallery-slide";
 
   const img = document.createElement("img");
-  img.src = "images/project-02/" + file;
+  img.src = "images/optimized/project-02/" + file.replace(/\.JPG$/i, ".webp");
   img.alt = "Photograph " + String(index + 1).padStart(2, "0");
   img.loading = index === 0 ? "eager" : "lazy";
 
