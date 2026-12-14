@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TiANLE SUN — Independent photographic archive.">
+<title>TiANLE SUN — Photographic Essays</title>
+
+<style>
+:root {
+  --paper: #FFFFFF;
+  --ink: #33332f;
+  --muted: #85837c;
+  --line: #dedcd5;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover { opacity: .55; }
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site {
+  width: min(1120px, calc(100% - 64px));
+  margin: auto;
+}
+
+/* Header */
+
+header {
+  padding: 34px 0 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  letter-spacing: .025em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.role, .language {
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+.language {
+  border: 0;
+  background: none;
+  padding: 5px 0;
+}
+
+/* Navigation */
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+/* Hero */
+
+.hero {
+  width: 100%;
+  max-width: 790px;
+  margin: 66px auto 0;
+  text-align: center;
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 55vh;
+  object-fit: contain;
+}
+
+.caption {
+  margin-top: 13px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .1em;
+}
+
+/* Sections */
+
+section {
+  border-top: 1px solid var(--line);
+  margin-top: 105px;
+  padding-top: 27px;
+  scroll-margin-top: 25px;
+}
+
+.section-title {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 25px;
+  margin: 0 0 8px;
+}
+
+.section-subtitle {
+  color: var(--muted);
+  margin: 0 0 34px;
+  font-size: 12px;
+}
+
+/* Works */
+
+.project-list {
+  max-width: 760px;
+}
+
+.project {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-name {
+  font-family: Georgia, serif;
+  font-size: 17px;
+}
+
+.project-meta {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+/* Essays */
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 42px 24px;
+}
+
+.archive-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+
+.archive-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  font-size: 11px;
+}
+
+.archive-caption span:last-child {
+  color: var(--muted);
+}
+
+/* About */
+
+.about-text {
+  max-width: 590px;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+.about-cn {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 2;
+  margin-top: 17px;
+}
+
+/* Contact */
+
+.contact-link {
+  display: inline-block;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 3px;
+}
+
+/* Footer */
+
+footer {
+  margin-top: 110px;
+  padding: 20px 0 35px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 650px) {
+  .site { width: calc(100% - 36px); }
+
+  header { padding-top: 24px; }
+
+  .logo { font-size: 21px; }
+
+  .role { display: none; }
+
+  nav {
+    gap: 17px;
+    font-size: 9px;
+  }
+
+  .hero { margin-top: 40px; }
+
+  section { margin-top: 76px; }
+
+  .archive-grid { gap: 28px 14px; }
+
+  .archive-caption {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  footer { margin-top: 80px; }
+}
+
+@media (max-width: 380px) {
+  nav { gap: 11px; font-size: 8px; }
+}
+</style>
+</head>
+
+<body>
+<div class="site">
+
+<header>
+  <a class="logo" href="index.html">TiANLE SUN</a>
+
+  <div class="header-right">
+    <span class="role">PHOTOGRAPHER</span>
+    <button class="language" id="languageButton"
+      type="button" aria-label="Switch language">
+      中文
+    </button>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html" data-en="HOME" data-zh="首页">HOME</a>
+  <a href="works.html" data-en="WORKS" data-zh="作品">WORKS</a>
+  <a href="essays.html" data-en="ARCHIVE" data-zh="随笔">ARCHIVE</a>
+  <a href="about.html" data-en="ABOUT" data-zh="关于">ABOUT</a>
+  <a href="contact.html" data-en="CONTACT" data-zh="联系">CONTACT</a>
+</nav>
+
+<main>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+  <img
+    src="hero.webp"
+    alt="Selected photograph"
+  >
+  <div class="caption"
+    data-en="SELECTED PHOTOGRAPH"
+    data-zh="精选摄影作品">
+    SELECTED PHOTOGRAPH
+  </div>
+</div>
+
+<!-- WORKS -->
+
+<section id="works">
+  <h1 class="section-title"
+    data-en="Selected Works"
+    data-zh="摄影项目">
+    Selected Works
+  </h1>
+
+  <p class="section-subtitle"
+    data-en="Photographic projects and ongoing work."
+    data-zh="摄影项目与持续进行中的创作。">
+    Photographic projects and ongoing work.
+  </p>
+
+  <div class="project-list">
+
+   <a class="project" href="project-01.html">
+      <span class="project-name"
+        data-en="Project 01 — Untitled"
+        data-zh="项目 01 — 未命名">
+        Project 01 — Untitled
+      </span>
+      <span class="project-meta">2026</span>
+    </a>
+
+    <a class="project" href="essays.html">
+      <span class="project-name"
+        data-en="Project 02 — Untitled"
+        data-zh="项目 02 — 未命名">
+        Project 02 — Untitled
+      </span>
+      <span class="project-meta">ONGOING</span>
+    </a>
+
+    <a class="project" href="essays.html">
+      <span class="project-name"
+        data-en="Project 03 — Untitled"
+        data-zh="项目 03 — 未命名">
+        Project 03 — Untitled
+      </span>
+      <span class="project-meta">ONGOING</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+
+<section id="archive">
+  <h2 class="section-title"
+    data-en="Photographic Essays"
+    data-zh="摄影随笔">
+    Photographic Essays
+  </h2>
+
+  <p class="section-subtitle"
+    data-en="A collection of photographs."
+    data-zh="持续整理与更新的摄影作品。">
+    A collection of photographs.
+  </p>
+
+  <div class="archive-grid">
+
+    <div class="archive-item">
+      <img
+        src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1000&q=85"
+        alt="Landscape photograph"
+        loading="lazy"
+      >
+      <div class="archive-caption">
+        <span data-en="Untitled 01" data-zh="无题 01">Untitled 01</span>
+        <span>2026</span>
+      </div>
+    </div>
+
+    <div class="archive-item">
+      <img
+        src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=1000&q=85"
+        alt="Forest photograph"
+        loading="lazy"
+      >
+      <div class="archive-caption">
+        <span data-en="Untitled 02" data-zh="无题 02">Untitled 02</span>
+        <span>2026</span>
+      </div>
+    </div>
+
+    <div class="archive-item">
+      <img
+        src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1000&q=85"
+        alt="Nature photograph"
+        loading="lazy"
+      >
+      <div class="archive-caption">
+        <span data-en="Untitled 03" data-zh="无题 03">Untitled 03</span>
+        <span>2026</span>
+      </div>
+    </div>
+
+    <div class="archive-item">
+      <img
+        src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1000&q=85"
+        alt="Landscape photograph"
+        loading="lazy"
+      >
+      <div class="archive-caption">
+        <span data-en="Untitled 04" data-zh="无题 04">Untitled 04</span>
+        <span>2026</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <h2 class="section-title"
+    data-en="About"
+    data-zh="关于">
+    About
+  </h2>
+
+  <p class="about-text">
+    TiANLE SUN is a photographer.
+    This website is a personal archive
+    of photographs and ongoing projects.
+  </p>
+
+  <p class="about-cn">
+    TiANLE SUN 是一名摄影师。
+    这里是个人摄影作品与持续创作项目的随笔空间。
+  </p>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+  <h2 class="section-title"
+    data-en="Contact"
+    data-zh="联系">
+    Contact
+  </h2>
+
+  <p class="section-subtitle"
+    data-en="For enquiries and correspondence."
+    data-zh="欢迎通过电子邮件联系。">
+    For enquiries and correspondence.
+  </p>
+
+  <!-- Replace with your real email address -->
+  <a class="contact-link" href="mailto:your-email@example.com">
+    Email →
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <span>© TiANLE SUN</span>
+  <span
+    data-en="PHOTOGRAPHIC ARCHIVE"
+    data-zh="个人摄影随笔">
+    PHOTOGRAPHIC ARCHIVE
+  </span>
+</footer>
+
+</div>
+
+<script>
+const languageButton = document.getElementById("languageButton");
+let currentLanguage = "en";
+
+function setLanguage(language) {
+  currentLanguage = language;
+
+  document.documentElement.lang =
+    language === "zh" ? "zh-CN" : "en";
+
+  document.querySelectorAll("[data-en][data-zh]").forEach(element => {
+    element.textContent = element.dataset[language];
+  });
+
+  languageButton.textContent =
+    language === "en" ? "中文" : "EN";
+}
+
+languageButton.addEventListener("click", () => {
+  setLanguage(currentLanguage === "en" ? "zh" : "en");
+});
+</script>
+
+</body>
+</html>

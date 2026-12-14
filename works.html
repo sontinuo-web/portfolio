@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Works — TiANLE SUN</title>
+<style>
+:root {
+  --paper: #FFFFFF;
+  --ink: #333333;
+  --muted: #888888;
+  --line: #E8E8E8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: .55;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 35px 0 24px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  letter-spacing: .04em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.role, .language {
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+.language {
+  border: 0;
+  background: none;
+  padding: 5px 0;
+}
+
+.header-right .language {
+  font-family: Baskerville, "Times New Roman", serif;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+nav a.active {
+  color: var(--ink);
+}
+
+main {
+  min-height: 65vh;
+  padding: 65px 0 120px;
+}
+
+.page-title {
+  margin: 0 0 48px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: normal;
+}
+
+.project-list {
+  max-width: 790px;
+}
+
+.project {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 17px 0;
+
+}
+
+.project-name {
+  font-family: Baskerville, "Times New Roman", serif;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.project-meta {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+
+
+@media (max-width: 600px) {
+  .site {
+    width: calc(100% - 40px);
+  }
+
+  header {
+    padding-top: 25px;
+  }
+
+  nav {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  main {
+    padding-top: 48px;
+  }
+}
+
+.project-name {
+  display: inline-block;
+  transition: transform 1.2s cubic-bezier(.22, .61, .36, 1);
+  transform-origin: left center;
+}
+
+.project-name.project-opening {
+  transform: scale(1.06);
+}
+\n</style>
+
+<style>
+/* Soft page transition */
+body {
+  animation: pageFadeIn 1.4s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+body.page-leaving {
+  animation: pageFadeOut 1.2s cubic-bezier(.4, 0, 1, 1) forwards;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pageFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body.page-leaving {
+    animation: none;
+  }
+}
+
+/* C/E serif font */
+#languageButton {
+  font-family: Baskerville, "Times New Roman", serif !important;
+}
+</style>
+
+</head>
+
+<body>
+<div class="site">
+
+<header>
+  <a class="logo" href="index.html">TiANLE SUN</a>
+  <div class="header-right">
+    <button class="language" id="languageButton">C/E</button>
+  </div>
+</header>
+
+
+
+<main>
+
+  <div class="project-list">
+
+    <a class="project" href="project-01.html">
+      <span class="project-name"
+        data-en="Energy Flow"
+        data-zh="Energy Flow">
+        Energy Flow
+      </span>
+      
+    </a>
+
+
+
+    <a class="project" href="project-02.html">
+      <span class="project-name"
+        data-en="Ancient city"
+        data-zh="故城">
+        Ancient city
+      </span>
+    </a>
+
+  </div>
+</main>
+
+
+
+</div>
+
+<script>
+const languageButton = document.getElementById("languageButton");
+let currentLanguage = "en";
+
+function setLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang =
+    language === "zh" ? "zh-CN" : "en";
+
+  document.querySelectorAll("[data-en][data-zh]").forEach(element => {
+    element.textContent = element.dataset[language];
+  });
+
+  languageButton.textContent =
+    "C/E";
+}
+
+languageButton.addEventListener("click", () => {
+  setLanguage(currentLanguage === "en" ? "zh" : "en");
+});
+</script>
+
+
+<script>
+/* Smooth transitions between local pages */
+document.addEventListener("click", function(event) {
+  const link = event.target.closest("a[href]");
+
+  if (!link || event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey ||
+      link.target || link.hasAttribute("download")) {
+    return;
+  }
+
+  const destination = new URL(link.href, window.location.href);
+
+  if (destination.origin !== window.location.origin ||
+      !destination.pathname.endsWith(".html") ||
+      destination.pathname === window.location.pathname) {
+    return;
+  }
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  event.preventDefault();
+
+  const projectName = link.querySelector(".project-name");
+  if (projectName) {
+    projectName.classList.add("project-opening");
+  }
+
+  document.body.classList.add("page-leaving");
+
+  setTimeout(function() {
+    window.location.href = destination.href;
+  }, 1200);
+}, true);
+
+window.addEventListener("pageshow", function() {
+  document.body.classList.remove("page-leaving");
+});
+</script>
+
+</body>
+</html>

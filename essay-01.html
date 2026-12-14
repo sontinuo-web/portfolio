@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essays — TiANLE SUN</title>
+<style>
+:root {
+  --paper: #FFFFFF;
+  --ink: #333333;
+  --muted: #888888;
+  --line: #E8E8E8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover { opacity: .55; }
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 35px 0 24px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  letter-spacing: .04em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.role, .language {
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+.language {
+  border: 0;
+  background: none;
+  padding: 5px 0;
+}
+
+.header-right .language {
+  font-family: Baskerville, "Times New Roman", serif;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+main {
+  padding: 65px 0 120px;
+}
+
+.page-title {
+  margin: 0 0 10px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: normal;
+}
+
+.subtitle {
+  margin: 0 0 42px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 42px 24px;
+}
+
+.archive-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.archive-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 11px;
+}
+
+.archive-year {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .site {
+    width: calc(100% - 40px);
+  }
+
+  header { padding-top: 25px; }
+
+  nav {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  main { padding-top: 48px; }
+
+  .archive-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+</style>
+
+<style>
+/* Soft page transition */
+body {
+  animation: pageFadeIn 1.4s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+body.page-leaving {
+  animation: pageFadeOut 1.2s cubic-bezier(.4, 0, 1, 1) forwards;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pageFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body.page-leaving {
+    animation: none;
+  }
+}
+
+/* C/E serif font */
+#languageButton {
+  font-family: Baskerville, "Times New Roman", serif !important;
+}
+</style>
+
+
+<style>
+.essay-article {
+  width: min(100%, 720px);
+  margin: 88px auto 120px;
+  color: #333;
+  font-family: "Songti SC", "SimSun", serif;
+}
+
+.essay-article h1 {
+  text-align: center;
+  margin: 0 0 52px;
+  font-family: Baskerville, "Songti SC", serif;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: .04em;
+}
+
+.essay-article p {
+  margin: 0 0 25px;
+  font-size: 15px;
+  line-height: 2.15;
+  letter-spacing: .025em;
+  text-align: justify;
+  text-indent: 2em;
+}
+
+@media (max-width: 650px) {
+  .essay-article {
+    margin: 55px auto 80px;
+  }
+
+  .essay-article h1 {
+    margin-bottom: 36px;
+  }
+
+  .essay-article p {
+    font-size: 14px;
+    line-height: 2;
+  }
+}
+</style>
+
+
+<style>
+.essay-back {
+  display: block;
+  width: max-content;
+  margin: 70px 0 90px auto;
+  color: var(--muted);
+  font-family: Baskerville, "Songti SC", serif;
+  font-size: 12px;
+  text-decoration: none;
+}
+.essay-back:hover {
+  opacity: .6;
+}
+</style>
+
+</head>
+
+<body>
+<div class="site">
+
+<header>
+  <a class="logo" href="index.html">TiANLE SUN</a>
+  <div class="header-right">
+    <button class="language" id="languageButton">C/E</button>
+  </div>
+</header>
+
+
+
+<main>
+  <article class="essay-article">
+    <h1 data-zh="照片的所指" data-en="The Signified of the Photograph">照片的所指</h1>
+
+    <p data-zh="塔可是⼀位中国的当代摄影师，他最近再版了⼀部叫做《诗⼭河考》的摄影书。塔可在⼏年的创作时间⾥前往古籍《诗经》中那些诗歌诞⽣的地理区域拍摄照⽚。对于我的记忆来说，对于诗经的了解最早且⼤多来⾃于中学课本。“关关雎鸠，在河之洲；窈窕淑⼥，君⼦好逑”。那个遥远带着雾⽔的⽂明的青春期牵引着我的想象。塔可说，正是抱着这样的一种情感，他踏上了访古之路。" data-en="Taco is a contemporary Chinese photographer who recently reissued his photobook, An Examination of Mountains and Rivers in the Book of Songs. Over several years of work, he travelled to the geographical regions associated with the poems in the ancient Chinese anthology The Book of Songs, photographing the landscapes where those poems were born. My earliest and, for the most part, only understanding of The Book of Songs came from school textbooks. “Guan guan cry the ospreys, on the river islet; a gentle and graceful lady, a fitting mate for a gentleman.” The adolescence of that distant civilization, veiled in mist, has long drawn my imagination towards it. Taco said that it was precisely this feeling that led him to embark on his journey into the past.">塔可是⼀位中国的当代摄影师，他最近再版了⼀部叫做《诗⼭河考》的摄影书。塔可在⼏年的创作时间⾥前往古籍《诗经》中那些诗歌诞⽣的地理区域拍摄照⽚。对于我的记忆来说，对于诗经的了解最早且⼤多来⾃于中学课本。“关关雎鸠，在河之洲；窈窕淑⼥，君⼦好逑”。那个遥远带着雾⽔的⽂明的青春期牵引着我的想象。塔可说，正是抱着这样的一种情感，他踏上了访古之路。</p>
+
+    <p data-zh="不久前我去参加了一次塔可的讲座，听他讲创作的经历。他说到了叫做《碑录·黄易计划》的摄影项目，这部分包含21年又罩时期在山东地区拍摄的一些经历。他在这个项目中的概念与中国先秦时期的一些神话系统相关，主要讲述的“齐地八主”是八位在中国山东地区有着古老崇拜祭祀传统的神仙。塔可大多时间在讲述关于他创作项目的一些文本的支撑和解释，以及一些相关的历史。关于摄影图片和技法的说明只是在每一次叙述单元的间隙穿插。塔可的黑白影像简洁，影调柔和。回避了戏剧化场景的正方形图片有着一种难以言说的诗韵，自成一方天地，有一种超然物外的气质。" data-en="Not long ago, I attended a lecture by Taco and listened to him talk about his creative process. He spoke about a photographic project titled Inscriptions: The Huang Yi Project, which includes experiences from his work in Shandong during the mask-wearing period of 2021. The conceptual framework of this project draws on mythological systems from pre-Qin China. At its centre are the “Eight Lords of Qi”, eight deities with ancient traditions of worship and ritual in what is now Shandong Province. Much of Taco’s talk was devoted to the textual foundations and interpretations of his projects, as well as their historical context. Discussions of photographs and photographic techniques appeared only in the intervals between these narrative sections. His black-and-white images are spare, with gentle tonal gradations. Avoiding theatrical scenes, the square photographs possess an elusive poetic quality. Each seems to form a world of its own, with an almost otherworldly presence.">不久前我去参加了一次塔可的讲座，听他讲创作的经历。他说到了叫做《碑录·黄易计划》的摄影项目，这部分包含21年又罩时期在山东地区拍摄的一些经历。他在这个项目中的概念与中国先秦时期的一些神话系统相关，主要讲述的“齐地八主”是八位在中国山东地区有着古老崇拜祭祀传统的神仙。塔可大多时间在讲述关于他创作项目的一些文本的支撑和解释，以及一些相关的历史。关于摄影图片和技法的说明只是在每一次叙述单元的间隙穿插。塔可的黑白影像简洁，影调柔和。回避了戏剧化场景的正方形图片有着一种难以言说的诗韵，自成一方天地，有一种超然物外的气质。</p>
+
+    <p data-zh="摄影是对现实的真实复制，这似乎是一个伪命题。摄影术的发明让绘画加速走向了表现主义之路，然而随着现代数字化处理技术的便捷，逐渐转向表现之路的摄影也远离了其复制的特性。摄影的能指与所指产生了「断裂」。塔可讲到“日主”祭祀地是在东海之滨，即今日秦皇岛。始皇帝曾在东海之滨，两柱碣石之畔修建行宫，守候仙人通过两柱碣石建构的“门”降临人间之际求得长生不老药。基于文本的注解再看那张照片，感受大有不同。这种承载了其历史过往的地点具有其独特的唯一性，注解使得摄影的能指与所指重新结合。" data-en="The idea that photography is a faithful reproduction of reality seems, in itself, to be a false proposition. The invention of photography accelerated painting’s movement towards Expressionism. Yet, with the convenience of modern digital processing, photography itself has gradually moved towards expression and away from its reproductive nature. The signifier and the signified in photography have become “disconnected”. Taco mentioned that the site of the worship of the Sun Lord lies on the coast of the Eastern Sea, in what is now Qinhuangdao. By the shore, beside the two pillars of Jieshi, the First Emperor once built a palace, waiting for immortals to descend into the human world through the “gate” formed by the pillars, in the hope of obtaining the elixir of immortality. Looking at the photograph again with this textual explanation in mind, the experience changes profoundly. A place that carries the traces of its own history possesses a singularity of its own. Through annotation, the photographic signifier and the signified are brought back into relation.">摄影是对现实的真实复制，这似乎是一个伪命题。摄影术的发明让绘画加速走向了表现主义之路，然而随着现代数字化处理技术的便捷，逐渐转向表现之路的摄影也远离了其复制的特性。摄影的能指与所指产生了「断裂」。塔可讲到“日主”祭祀地是在东海之滨，即今日秦皇岛。始皇帝曾在东海之滨，两柱碣石之畔修建行宫，守候仙人通过两柱碣石建构的“门”降临人间之际求得长生不老药。基于文本的注解再看那张照片，感受大有不同。这种承载了其历史过往的地点具有其独特的唯一性，注解使得摄影的能指与所指重新结合。</p>
+
+    <p data-zh="当摄影找到了自己的语言，与其工具属性脱离以后，照片变成了一种元影像。照片的内容对于陌生的观众来说变成了元内容。元内容的开放性让它成为了一种万能的O型血，跨越文化和地理的语境被人理解，但我们与世界的距离却并未更加亲密。数字世界给此在的世界投上了一层影像，他们正逐渐融合。遥远的地域被从前现代想象的迷雾中剥离，在赤裸地摆在我们的面前不多时旋即又被符号化。当我想要呼唤影像作品的地理学时，当下的现状是生活在土地上的人们与自己置身之地的连接发生了断路，任凭消费主义创造了一个叫做远方的符号。" data-en="Once photography finds a language of its own and moves beyond its purely instrumental function, the photograph becomes a meta-image. For an unfamiliar viewer, its content becomes meta-content. The openness of meta-content makes it something like universal O-type blood: it can be understood across cultural and geographical contexts. Yet our distance from the world has not necessarily grown any smaller. The digital world has cast a layer of images over the world of lived experience, and the two are gradually merging. Distant places are stripped of the mist of premodern imagination and laid bare before us, only to be turned into symbols almost immediately. When I try to call for a geography of photographic works, what I see today is a broken connection between the people who live on the land and the places they inhabit, while consumerism continues to invent a symbol called “elsewhere” — a place called the faraway.">当摄影找到了自己的语言，与其工具属性脱离以后，照片变成了一种元影像。照片的内容对于陌生的观众来说变成了元内容。元内容的开放性让它成为了一种万能的O型血，跨越文化和地理的语境被人理解，但我们与世界的距离却并未更加亲密。数字世界给此在的世界投上了一层影像，他们正逐渐融合。遥远的地域被从前现代想象的迷雾中剥离，在赤裸地摆在我们的面前不多时旋即又被符号化。当我想要呼唤影像作品的地理学时，当下的现状是生活在土地上的人们与自己置身之地的连接发生了断路，任凭消费主义创造了一个叫做远方的符号。</p>
+  </article>
+
+  <a class="essay-back" href="essays.html"
+     data-en="← Back to Essays"
+     data-zh="← 返回文章目录">← Back to Essays</a>
+</main>
+
+<footer>© TiANLE SUN</footer>
+
+</div>
+
+<script>
+const languageButton = document.getElementById("languageButton");
+let currentLanguage = "zh";
+
+function setLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang =
+    language === "zh" ? "zh-CN" : "en";
+
+  document.querySelectorAll("[data-en][data-zh]").forEach(element => {
+    element.textContent = element.dataset[language];
+  });
+
+  languageButton.textContent =
+    "C/E";
+}
+
+languageButton.addEventListener("click", () => {
+  setLanguage(currentLanguage === "en" ? "zh" : "en");
+});
+</script>
+
+
+<script>
+/* Smooth transitions between local pages */
+document.addEventListener("click", function(event) {
+  const link = event.target.closest("a[href]");
+
+  if (!link || event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey ||
+      link.target || link.hasAttribute("download")) {
+    return;
+  }
+
+  const destination = new URL(link.href, window.location.href);
+
+  if (destination.origin !== window.location.origin ||
+      !destination.pathname.endsWith(".html") ||
+      destination.pathname === window.location.pathname) {
+    return;
+  }
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  event.preventDefault();
+  document.body.classList.add("page-leaving");
+
+  setTimeout(function() {
+    window.location.href = destination.href;
+  }, 1200);
+}, true);
+
+window.addEventListener("pageshow", function() {
+  document.body.classList.remove("page-leaving");
+});
+</script>
+
+</body>
+</html>

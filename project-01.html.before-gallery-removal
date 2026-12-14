@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project 01 — TiANLE SUN</title>
+<style>
+:root {
+  --bg: #FFFFFF;
+  --text: #33332F;
+  --muted: #85847D;
+  --line: #DEDCD5;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0 3%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Helvetica, Arial, sans-serif;
+}
+header {
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.logo {
+  font-size: 14px;
+  letter-spacing: 1.2px;
+}
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 11px;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font: inherit;
+}
+main {
+  max-width: none;
+  margin: 35px 0 0;
+}
+.project-heading {
+  margin-bottom: 76px;
+}
+.eyebrow {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  margin-bottom: 25px;
+}
+h1 {
+  font-family: Georgia, serif;
+  font-size: 39px;
+  font-weight: normal;
+  margin: 0 0 18px;
+}
+.project-meta {
+  color: var(--muted);
+  font-size: 11px;
+}
+.photo-sequence {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 32px;
+  width: 100%;
+  margin-bottom: 120px;
+}
+
+.photo-placeholder {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 320px;
+  background: #EEEDE8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #929087;
+  font-size: 11px;
+  letter-spacing: .4px;
+}
+
+.photo-placeholder img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.photo-sequence {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 18px;
+  row-gap: 72px;
+  margin-bottom: 120px;
+}
+
+.project-photo {
+  display: block;
+  width: auto;
+  height: 260px;
+  max-width: 100%;
+  object-fit: contain;
+  flex: 0 1 auto;
+  cursor: zoom-in;
+}
+
+@media (max-width: 600px) {
+  .photo-sequence {
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 12px;
+    row-gap: 36px;
+  }
+
+  .project-photo {
+    height: 180px;
+  }
+}
+
+.project-description {
+  max-width: 540px;
+  margin: 0 0 100px;
+}
+.project-description h2 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  font-weight: normal;
+  margin: 0 0 24px;
+}
+.project-description p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+  margin: 0;
+}
+.project-details {
+  display: flex;
+  gap: 80px;
+  margin-top: 45px;
+}
+.detail-label {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  margin-bottom: 10px;
+}
+.detail-value {
+  font-size: 11px;
+}
+.back {
+  display: block;
+  width: max-content;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 90px auto;
+  text-align: right;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+@media (max-width: 600px) {
+  body { padding: 0 5%; }
+  header { height: 75px; }
+  main { margin-top: 35px; }
+  h1 { font-size: 32px; }
+  .photo-sequence {
+    flex-direction: column;
+    gap: 128px;
+  }
+
+  .photo-placeholder {
+    width: 100%;
+    min-height: 260px;
+  }
+  .project-details { gap: 35px; flex-wrap: wrap; }
+  .project-heading { margin-bottom: 55px; }
+}
+
+/* Lightbox controls */
+
+.lightbox-tools {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.lightbox-counter {
+  position: static;
+  transform: rotate(90deg);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .08em;
+  color: #555;
+  white-space: nowrap;
+}
+
+
+.lightbox-close,
+.lightbox-arrows button {
+  position: absolute;
+  border: 0;
+  background: transparent;
+  color: #333;
+  font-family: Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.lightbox-close {
+  top: 16px;
+  right: 20px;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.lightbox-arrows {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.lightbox-arrows button {
+  position: static;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.lightbox-arrows button:disabled {
+  opacity: .2;
+  cursor: default;
+}
+
+@media (max-width: 600px) {
+  .lightbox-counter { right: 38px; }
+  .lightbox-close { right: 8px; }
+  .lightbox-arrows { right: 8px; }
+}
+
+</style>
+
+<style>
+/* Soft page transition */
+body {
+  animation: pageFadeIn 1.4s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+body.page-leaving {
+  animation: pageFadeOut 1.2s cubic-bezier(.4, 0, 1, 1) forwards;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pageFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body.page-leaving {
+    animation: none;
+  }
+}
+</style>
+
+
+<style>
+.photo-lightbox {
+  display: none !important;
+}
+.horizontal-gallery {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  flex-direction: row !important;
+  gap: 0 !important;
+  width: 100% !important;
+  height: 76vh !important;
+  min-height: 360px;
+  overflow: hidden !important;
+  margin: 50px auto 0 !important;
+  padding: 0 !important;
+  scroll-behavior: auto;
+}
+.horizontal-gallery .project-photo {
+  display: block !important;
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transition: transform .7s cubic-bezier(.22,.8,.2,1);
+  will-change: transform;
+  cursor: default !important;
+  pointer-events: none;
+}
+.gallery-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 38px;
+  margin: 24px auto 70px;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: .08em;
+  color: #555;
+}
+.gallery-controls button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  padding: 8px;
+  cursor: pointer;
+}
+.gallery-controls button:disabled {
+  opacity: .2;
+  cursor: default;
+}
+@media (max-width: 650px) {
+  .horizontal-gallery {
+    height: 68vh !important;
+    min-height: 280px;
+    margin-top: 35px !important;
+  }
+  .gallery-controls {
+    margin-top: 18px;
+    gap: 30px;
+  }
+}
+</style>
+
+
+<style>
+.gallery-controls {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.horizontal-gallery:hover ~ .gallery-controls,
+.gallery-controls:hover {
+  opacity: 1;
+}
+.gallery-controls button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 18px;
+  font-size: 25px;
+  color: #555;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity .2s ease;
+}
+#galleryPrev {
+  left: 24px;
+}
+#galleryNext {
+  right: 24px;
+}
+.gallery-controls button:disabled {
+  opacity: .15;
+}
+.gallery-controls span {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+}
+@media (max-width: 650px) {
+  .gallery-controls {
+    position: static;
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    margin: 18px auto 50px;
+  }
+  .gallery-controls button {
+    position: static;
+    transform: none;
+  }
+  .gallery-controls span {
+    position: static;
+    transform: none;
+  }
+}
+</style>
+
+
+<style>
+.horizontal-gallery {
+  position: relative !important;
+}
+.horizontal-gallery .gallery-controls {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 5 !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity .25s ease !important;
+}
+.horizontal-gallery:hover .gallery-controls,
+.horizontal-gallery .gallery-controls:hover {
+  opacity: 1 !important;
+}
+.horizontal-gallery .gallery-controls button {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  padding: 18px !important;
+  font-size: 25px !important;
+  color: #555 !important;
+  background: transparent !important;
+  border: 0 !important;
+  pointer-events: auto !important;
+}
+.horizontal-gallery #galleryPrev {
+  left: 12px !important;
+}
+.horizontal-gallery #galleryNext {
+  right: 12px !important;
+}
+.horizontal-gallery .gallery-controls span {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 12px !important;
+  transform: translateX(-50%) !important;
+  font-size: 11px !important;
+}
+@media (max-width: 650px) {
+  .horizontal-gallery .gallery-controls {
+    opacity: 1 !important;
+    pointer-events: none !important;
+  }
+  .horizontal-gallery .gallery-controls button {
+    pointer-events: auto !important;
+  }
+}
+</style>
+
+
+<style>
+/* Project 01: hide the language switch only on this page */
+#languageButton,
+.language {
+  display: none !important;
+}
+
+/* Keep the controls within the gallery */
+.horizontal-gallery {
+  position: relative !important;
+}
+
+.horizontal-gallery .gallery-controls {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 10 !important;
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity .25s ease !important;
+}
+
+.horizontal-gallery:hover .gallery-controls,
+.horizontal-gallery .gallery-controls:hover {
+  opacity: 1 !important;
+}
+
+.horizontal-gallery .gallery-controls button {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  padding: 12px !important;
+  font-size: 25px !important;
+  color: #555 !important;
+  background: transparent !important;
+  border: 0 !important;
+  pointer-events: auto !important;
+}
+
+.horizontal-gallery .gallery-controls span {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 12px !important;
+  transform: translateX(-50%) !important;
+  font-size: 11px !important;
+}
+
+@media (max-width: 650px) {
+  .horizontal-gallery .gallery-controls {
+    opacity: 1 !important;
+  }
+}
+</style>
+
+<!-- Hide gallery arrows -->
+
+<style>
+#galleryPrev,
+#galleryNext {
+  display: none !important;
+}
+</style>
+
+
+<style>
+/* Align Back to Works with logo */
+header {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+}
+header .header-right {
+  display: flex !important;
+  align-items: baseline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+header .back {
+  position: static !important;
+  display: inline-block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  line-height: inherit !important;
+}
+</style>
+
+</head>
+
+<body>
+<header>
+  <div style="display:flex; align-items:baseline; gap:24px;"><a class="logo" href="index.html">TiANLE SUN</a><span style="font-size:11px; color:var(--muted); letter-spacing:.04em;">Untitled</span></div>
+  <div class="header-right">
+    <a class="back" href="works.html"
+       data-en="← Back to Works"
+       data-zh="← 返回作品列表">← Back to Works</a>
+  </div>
+</header>
+
+<main>
+  <section class="project-heading">
+  </section>
+
+  <section class="photo-sequence horizontal-gallery" aria-label="Project photographs">
+<img class="project-photo" src="images/project-01/1film.JPG" alt="Photograph 01" loading="lazy">
+<img class="project-photo" src="images/project-01/2film.JPG" alt="Photograph 02" loading="lazy">
+<img class="project-photo" src="images/project-01/3film.JPG" alt="Photograph 03" loading="lazy">
+<img class="project-photo" src="images/project-01/4film.JPG" alt="Photograph 04" loading="lazy">
+<img class="project-photo" src="images/project-01/5film.JPG" alt="Photograph 05" loading="lazy">
+<img class="project-photo" src="images/project-01/6film.JPG" alt="Photograph 06" loading="lazy">
+<img class="project-photo" src="images/project-01/7film.JPG" alt="Photograph 07" loading="lazy">
+<img class="project-photo" src="images/project-01/8film.JPG" alt="Photograph 08" loading="lazy">
+<img class="project-photo" src="images/project-01/9film.JPG" alt="Photograph 09" loading="lazy">
+<img class="project-photo" src="images/project-01/10film.JPG" alt="Photograph 10" loading="lazy">
+<img class="project-photo" src="images/project-01/11film.JPG" alt="Photograph 11" loading="lazy">
+<img class="project-photo" src="images/project-01/12film.JPG" alt="Photograph 12" loading="lazy">
+<img class="project-photo" src="images/project-01/14film.JPG" alt="Photograph 13" loading="lazy">
+<img class="project-photo" src="images/project-01/15film.JPG" alt="Photograph 14" loading="lazy">
+<img class="project-photo" src="images/project-01/16film.JPG" alt="Photograph 15" loading="lazy">
+<img class="project-photo" src="images/project-01/17film.JPG" alt="Photograph 16" loading="lazy">
+<img class="project-photo" src="images/project-01/18film.JPG" alt="Photograph 17" loading="lazy">
+<img class="project-photo" src="images/project-01/19film.JPG" alt="Photograph 18" loading="lazy">
+<img class="project-photo" src="images/project-01/20film.JPG" alt="Photograph 19" loading="lazy">
+<img class="project-photo" src="images/project-01/21film.JPG" alt="Photograph 20" loading="lazy">
+<img class="project-photo" src="images/project-01/22film.JPG" alt="Photograph 21" loading="lazy">
+<img class="project-photo" src="images/project-01/23film.JPG" alt="Photograph 22" loading="lazy">
+<img class="project-photo" src="images/project-01/24film.JPG" alt="Photograph 23" loading="lazy">
+<img class="project-photo" src="images/project-01/25film.JPG" alt="Photograph 24" loading="lazy">
+<img class="project-photo" src="images/project-01/26film.JPG" alt="Photograph 25" loading="lazy">
+<img class="project-photo" src="images/project-01/27film.JPG" alt="Photograph 26" loading="lazy">
+<img class="project-photo" src="images/project-01/28film.JPG" alt="Photograph 27" loading="lazy">
+<img class="project-photo" src="images/project-01/29film.JPG" alt="Photograph 28" loading="lazy">
+<div class="gallery-controls">
+  <button type="button" id="galleryPrev" aria-label="Previous photograph">←</button>
+  <span id="galleryCounter">01 / 28</span>
+  <button type="button" id="galleryNext" aria-label="Next photograph">→</button>
+</div>
+</section>
+
+
+</main>
+
+<footer>© TiANLE SUN</footer>
+
+<script>
+const languageButton = document.getElementById("languageButton");
+let currentLanguage = "en";
+
+function setLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang =
+    language === "zh" ? "zh-CN" : "en";
+
+  document.querySelectorAll("[data-en][data-zh]").forEach(element => {
+    element.textContent = element.dataset[language];
+  });
+
+  languageButton.textContent =
+    "C/E";
+}
+
+languageButton.addEventListener("click", () => {
+  setLanguage(currentLanguage === "en" ? "zh" : "en");
+});
+</script>
+
+<style>
+.photo-lightbox {
+  display: flex;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease, visibility .35s ease;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #FFFFFF;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  cursor: zoom-out;
+}
+.photo-lightbox.active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.photo-lightbox img {
+  max-width: 94vw;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0;
+  transform: scale(.98);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.photo-lightbox.active img {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+
+
+.lightbox-fullscreen {
+  position: static;
+  transform: none;
+  border: 0;
+  background: transparent;
+  color: #555;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  padding: 8px;
+  cursor: pointer;
+}
+
+
+
+
+
+
+</style>
+
+<div class="photo-lightbox" id="photoLightbox">
+  <img id="lightboxImage" src="" alt="">
+
+  <div class="lightbox-tools">
+    <div class="lightbox-counter" id="lightboxCounter">01 / 07</div>
+    <button class="lightbox-fullscreen" id="lightboxFullscreen" aria-label="Toggle fullscreen">⛶</button>
+  </div>
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <div class="lightbox-arrows">
+    <button id="lightboxPrev" aria-label="Previous photograph">↑</button>
+    <button id="lightboxNext" aria-label="Next photograph">↓</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const lightbox = document.getElementById("photoLightbox");
+  const enlarged = document.getElementById("lightboxImage");
+  const photos = Array.from(document.querySelectorAll(".project-photo"));
+  const counter = document.getElementById("lightboxCounter");
+  const prev = document.getElementById("lightboxPrev");
+  const next = document.getElementById("lightboxNext");
+  const close = document.getElementById("lightboxClose");
+
+  let currentIndex = 0;
+  let changing = false;
+
+  function updateControls() {
+    counter.textContent =
+      String(currentIndex + 1).padStart(2, "0") +
+      " / " +
+      String(photos.length).padStart(2, "0");
+
+    prev.disabled = currentIndex === 0;
+    next.disabled = currentIndex === photos.length - 1;
+  }
+
+  function showPhoto(index) {
+    if (index < 0 || index >= photos.length || changing) return;
+
+    currentIndex = index;
+    changing = true;
+    updateControls();
+    enlarged.style.opacity = "0";
+
+    setTimeout(function () {
+      enlarged.src = photos[index].src;
+      enlarged.alt = photos[index].alt;
+
+      requestAnimationFrame(function () {
+        enlarged.style.opacity = "1";
+        changing = false;
+      });
+    }, 450);
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove("active");
+    enlarged.style.opacity = "";
+    enlarged.src = "";
+    changing = false;
+  }
+
+  photos.forEach(function (photo, index) {
+    photo.addEventListener("click", function () {
+      currentIndex = index;
+      enlarged.src = photo.src;
+      enlarged.alt = photo.alt;
+      enlarged.style.opacity = "";
+      updateControls();
+      lightbox.classList.add("active");
+    });
+  });
+
+  prev.addEventListener("click", function () {
+    showPhoto(currentIndex - 1);
+  });
+
+  next.addEventListener("click", function () {
+    showPhoto(currentIndex + 1);
+  });
+
+  close.addEventListener("click", closeLightbox);
+
+  lightbox.addEventListener("click", function (event) {
+    if (event.target === lightbox) closeLightbox();
+  });
+
+  lightbox.addEventListener("wheel", function (event) {
+    if (!lightbox.classList.contains("active")) return;
+    event.preventDefault();
+    if (Math.abs(event.deltaY) < 10) return;
+    showPhoto(currentIndex + (event.deltaY > 0 ? 1 : -1));
+  }, { passive: false });
+
+  document.addEventListener("keydown", function (event) {
+    if (!lightbox.classList.contains("active")) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+      showPhoto(currentIndex + 1);
+    }
+    if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+      showPhoto(currentIndex - 1);
+    }
+  });
+})();
+</script>
+
+
+<script>
+(function () {
+  const lightbox = document.getElementById("photoLightbox");
+  const button = document.getElementById("lightboxFullscreen");
+
+  if (!lightbox || !button) return;
+
+  button.addEventListener("click", async function () {
+    try {
+      if (!document.fullscreenElement) {
+        await lightbox.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (error) {
+      console.error("Fullscreen unavailable:", error);
+    }
+  });
+})();
+</script>
+
+
+<script>
+/* Smooth transitions between local pages */
+document.addEventListener("click", function(event) {
+  const link = event.target.closest("a[href]");
+
+  if (!link || event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey || event.ctrlKey ||
+      event.shiftKey || event.altKey ||
+      link.target || link.hasAttribute("download")) {
+    return;
+  }
+
+  const destination = new URL(link.href, window.location.href);
+
+  if (destination.origin !== window.location.origin ||
+      !destination.pathname.endsWith(".html") ||
+      destination.pathname === window.location.pathname) {
+    return;
+  }
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  event.preventDefault();
+  document.body.classList.add("page-leaving");
+
+  setTimeout(function() {
+    window.location.href = destination.href;
+  }, 1200);
+}, true);
+
+window.addEventListener("pageshow", function() {
+  document.body.classList.remove("page-leaving");
+});
+</script>
+
+
+
+
+
+<script>
+(function () {
+  const gallery = document.querySelector(".horizontal-gallery");
+  if (!gallery) return;
+
+  const photos = Array.from(gallery.querySelectorAll(".project-photo"));
+  const prev = document.getElementById("galleryPrev");
+  const next = document.getElementById("galleryNext");
+  const counter = document.getElementById("galleryCounter");
+  let index = 0;
+
+  function showPhoto(nextIndex) {
+    index = Math.max(0, Math.min(photos.length - 1, nextIndex));
+    gallery.style.transform = "translateX(0)";
+    photos.forEach((photo, i) => {
+      photo.style.transform = "translateX(" + (-index * 100) + "%)";
+    });
+    counter.textContent =
+      String(index + 1).padStart(2, "0") + " / " +
+      String(photos.length).padStart(2, "0");
+    prev.disabled = index === 0;
+    next.disabled = index === photos.length - 1;
+  }
+
+  prev.addEventListener("click", () => showPhoto(index - 1));
+  next.addEventListener("click", () => showPhoto(index + 1));
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") showPhoto(index - 1);
+    if (event.key === "ArrowRight") showPhoto(index + 1);
+  });
+
+  let touchStart = 0;
+  gallery.addEventListener("touchstart", event => {
+    touchStart = event.changedTouches[0].clientX;
+  }, { passive: true });
+
+  gallery.addEventListener("touchend", event => {
+    const distance = event.changedTouches[0].clientX - touchStart;
+    if (Math.abs(distance) > 45) {
+      showPhoto(index + (distance < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  showPhoto(0);
+})();
+</script>
+
+
+<script>
+(function () {
+  const gallery = document.querySelector(".horizontal-gallery");
+  if (!gallery) return;
+
+  const photos = Array.from(gallery.querySelectorAll(".project-photo"));
+  const prev = document.getElementById("galleryPrev");
+  const next = document.getElementById("galleryNext");
+
+  function positionArrows() {
+    const photo = photos.find((item, i) =>
+      Math.abs(parseFloat(item.style.transform.match(/-?\d+(?:\.\d+)?/)?.[0] || "0") / 100) < 0.001
+    ) || photos[0];
+
+    if (!photo || !photo.naturalWidth || !photo.naturalHeight) return;
+
+    const galleryRect = gallery.getBoundingClientRect();
+    const photoRect = photo.getBoundingClientRect();
+
+    const scale = Math.min(
+      photoRect.width / photo.naturalWidth,
+      photoRect.height / photo.naturalHeight
+    );
+
+    const displayedWidth = photo.naturalWidth * scale;
+    const displayedHeight = photo.naturalHeight * scale;
+
+    const left = photoRect.left - galleryRect.left +
+      (photoRect.width - displayedWidth) / 2;
+    const top = photoRect.top - galleryRect.top +
+      (photoRect.height - displayedHeight) / 2;
+
+    prev.style.left = Math.max(0, left - 48) + "px";
+    prev.style.top = (top + displayedHeight / 2) + "px";
+
+    next.style.left = Math.min(
+      galleryRect.width - 48,
+      left + displayedWidth
+    ) + "px";
+    next.style.top = (top + displayedHeight / 2) + "px";
+  }
+
+  photos.forEach(photo => {
+    photo.addEventListener("load", positionArrows);
+  });
+
+  window.addEventListener("resize", positionArrows);
+  setTimeout(positionArrows, 100);
+  setTimeout(positionArrows, 500);
+  setTimeout(positionArrows, 1200);
+
+  const observer = new MutationObserver(positionArrows);
+  photos.forEach(photo => observer.observe(photo, {
+    attributes: true,
+    attributeFilter: ["style"]
+  }));
+})();
+</script>
+
+</body>
+</html>

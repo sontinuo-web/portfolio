@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Works — TiANLE SUN</title>
+<style>
+:root {
+  --paper: #FFFFFF;
+  --ink: #333333;
+  --muted: #888888;
+  --line: #E8E8E8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: .55;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.site {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 35px 0 24px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  letter-spacing: .04em;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.role, .language {
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+.language {
+  border: 0;
+  background: none;
+  padding: 5px 0;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  padding: 16px 0 24px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: .08em;
+}
+
+nav a.active {
+  color: var(--ink);
+}
+
+main {
+  min-height: 65vh;
+  padding: 65px 0 120px;
+}
+
+.page-title {
+  margin: 0 0 48px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: normal;
+}
+
+.project-list {
+  max-width: 790px;
+}
+
+.project {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-name {
+  font-size: 13px;
+}
+
+.project-meta {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@media (max-width: 600px) {
+  .site {
+    width: calc(100% - 40px);
+  }
+
+  header {
+    padding-top: 25px;
+  }
+
+  nav {
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  main {
+    padding-top: 48px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="site">
+
+<header>
+  <a class="logo" href="index.html">TiANLE SUN</a>
+  <div class="header-right">
+    <button class="language" id="languageButton">C/E</button>
+  </div>
+</header>
+
+
+
+<main>
+  <p
+    style="max-width:790px; margin:0; font-size:13px; line-height:2;"
+    data-en="Sun Tianle was born in Hunan Province, China, in 2003. He graduated from Xidian University in 2025 and is currently based in Beijing, China."
+    data-zh="孙天乐，2003年出生于中国湖南省，2025年本科毕业于西安电子科技大学，目前工作生活在中国北京。">
+    Sun Tianle was born in Hunan Province, China, in 2003. He graduated from Xidian University in 2025 and is currently based in Beijing, China.
+  </p>
+</main>
+
+<footer>
+  © TiANLE SUN
+</footer>
+
+</div>
+
+<script>
+const languageButton = document.getElementById("languageButton");
+let currentLanguage = "en";
+
+function setLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang =
+    language === "zh" ? "zh-CN" : "en";
+
+  document.querySelectorAll("[data-en][data-zh]").forEach(element => {
+    element.textContent = element.dataset[language];
+  });
+
+  languageButton.textContent =
+    "C/E";
+}
+
+languageButton.addEventListener("click", () => {
+  setLanguage(currentLanguage === "en" ? "zh" : "en");
+});
+</script>
+
+</body>
+</html>
